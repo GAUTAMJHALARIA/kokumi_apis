@@ -2,6 +2,26 @@ import frappe
 from frappe import _
 
 @frappe.whitelist()
+def item_dropdown(start=0, page_length=20):
+    start = int(start)
+    page_length = int(page_length)
+    items = frappe.get_all(
+        "Item",
+        fields=["name as id", "item_name as name"],
+        start=start,
+        page_length=page_length,
+        order_by="creation desc"
+    )
+    total_count = frappe.db.count("Item")
+    return {
+        "data": items,
+        "total": total_count,
+        "start": start,
+        "page_length": page_length
+    }
+
+
+@frappe.whitelist()
 def create_item(**kwargs):
     """
     Create a new item

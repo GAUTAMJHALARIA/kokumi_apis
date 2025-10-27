@@ -1,6 +1,25 @@
 import frappe
 
 @frappe.whitelist()
+def supplier_dropdown(start=0, page_length=20):
+    start = int(start)
+    page_length = int(page_length)
+    items = frappe.get_all(
+        "Supplier",
+        fields=["name as id", "supplier_name as name"],
+        start=start,
+        page_length=page_length,
+        order_by="creation desc"
+    )
+    total_count = frappe.db.count("Supplier")
+    return {
+        "data": items,
+        "total": total_count,
+        "start": start,
+        "page_length": page_length
+    }
+
+@frappe.whitelist()
 def create_supplier(**kwargs):
     try:
         doc = frappe.new_doc("Supplier")

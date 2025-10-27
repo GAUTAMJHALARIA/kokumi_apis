@@ -1,6 +1,45 @@
 import frappe
 
 @frappe.whitelist()
+def bom_dropdown(start=0, page_length=20):
+    start = int(start)
+    page_length = int(page_length)
+    items = frappe.get_all(
+        "BOM",
+        fields=["name as id", "name"],
+        start=start,
+        page_length=page_length,
+        order_by="creation desc"
+    )
+    total_count = frappe.db.count("BOM")
+    return {
+        "data": items,
+        "total": total_count,
+        "start": start,
+        "page_length": page_length
+    }
+
+@frappe.whitelist()
+def bom_creator_dropdown(start=0, page_length=20):
+    start = int(start)
+    page_length = int(page_length)
+    items = frappe.get_all(
+        "BOM Creator",
+        fields=["name as id", "name"],
+        start=start,
+        page_length=page_length,
+        order_by="creation desc"
+    )
+    total_count = frappe.db.count("BOM Creator")
+    return {
+        "data": items,
+        "total": total_count,
+        "start": start,
+        "page_length": page_length
+    }
+
+
+@frappe.whitelist()
 def create_bom(**kwargs):
     try:
         doc = frappe.new_doc("BOM")

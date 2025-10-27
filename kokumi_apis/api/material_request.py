@@ -1,3 +1,23 @@
+import frappe
+
+@frappe.whitelist()
+def material_request_dropdown(start=0, page_length=20):
+    start = int(start)
+    page_length = int(page_length)
+    items = frappe.get_all(
+        "Material Request",
+        fields=["name as id", "name"],
+        start=start,
+        page_length=page_length,
+        order_by="creation desc"
+    )
+    total_count = frappe.db.count("Material Request")
+    return {
+        "data": items,
+        "total": total_count,
+        "start": start,
+        "page_length": page_length
+    }
 @frappe.whitelist()
 def get_material_requests(start=0, page_length=20):
     start = int(start)
@@ -16,7 +36,7 @@ def get_material_requests(start=0, page_length=20):
         "start": start,
         "page_length": page_length
     }
-import frappe
+
 
 @frappe.whitelist()
 def create_material_request(**kwargs):

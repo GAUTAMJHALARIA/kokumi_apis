@@ -1,3 +1,23 @@
+import frappe
+
+@frappe.whitelist()
+def purchase_order_dropdown(start=0, page_length=20):
+    start = int(start)
+    page_length = int(page_length)
+    items = frappe.get_all(
+        "Purchase Order",
+        fields=["name as id", "name"],
+        start=start,
+        page_length=page_length,
+        order_by="creation desc"
+    )
+    total_count = frappe.db.count("Purchase Order")
+    return {
+        "data": items,
+        "total": total_count,
+        "start": start,
+        "page_length": page_length
+    }
 @frappe.whitelist()
 def get_purchase_orders(start=0, page_length=20):
     start = int(start)
@@ -16,7 +36,7 @@ def get_purchase_orders(start=0, page_length=20):
         "start": start,
         "page_length": page_length
     }
-import frappe
+
 
 @frappe.whitelist()
 def create_purchase_order(**kwargs):
