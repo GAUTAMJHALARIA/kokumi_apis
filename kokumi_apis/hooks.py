@@ -1,5 +1,5 @@
 app_name = "kokumi_apis"
-app_title = "kokumi_api"
+app_title = "Kokumi APIs"
 app_publisher = "krish"
 app_description = "api for kokumi frontend"
 app_email = "k.vishwakarma@katalystcs.com.au"
