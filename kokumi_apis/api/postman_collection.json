@@ -27208,7 +27208,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{baseurl}}/api/method/kokumi_apis.api.manufacturing.job_card.get_job_card_time_logs?job_card_name={{job_card_name}}",
+                  "raw": "{{baseurl}}/api/method/kokumi_apis.api.manufacturing.job_card.get_job_card_time_logs?name={{name}}",
                   "host": [
                     "{{baseurl}}"
                   ],
@@ -27219,8 +27219,8 @@
                   ],
                   "query": [
                     {
-                      "key": "job_card_name",
-                      "value": "{{job_card_name}}"
+                      "key": "name",
+                      "value": "{{name}}"
                     }
                   ]
                 }
@@ -28658,7 +28658,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{baseurl}}/api/method/kokumi_apis.api.manufacturing.production_plan.get_production_plan_items?production_plan_name={{production_plan_name}}",
+                  "raw": "{{baseurl}}/api/method/kokumi_apis.api.manufacturing.production_plan.get_production_plan_items?name={{name}}",
                   "host": [
                     "{{baseurl}}"
                   ],
@@ -28669,8 +28669,8 @@
                   ],
                   "query": [
                     {
-                      "key": "production_plan_name",
-                      "value": "{{production_plan_name}}"
+                      "key": "name",
+                      "value": "{{name}}"
                     }
                   ]
                 }
@@ -28682,7 +28682,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{baseurl}}/api/method/kokumi_apis.api.manufacturing.production_plan.get_work_orders?production_plan_name={{production_plan_name}}",
+                  "raw": "{{baseurl}}/api/method/kokumi_apis.api.manufacturing.production_plan.get_work_orders?name={{name}}",
                   "host": [
                     "{{baseurl}}"
                   ],
@@ -28693,8 +28693,8 @@
                   ],
                   "query": [
                     {
-                      "key": "production_plan_name",
-                      "value": "{{production_plan_name}}"
+                      "key": "name",
+                      "value": "{{name}}"
                     }
                   ]
                 }
@@ -30001,7 +30001,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{baseurl}}/api/method/kokumi_apis.api.manufacturing.work_order.get_work_order_items?work_order_name={{work_order_name}}",
+                  "raw": "{{baseurl}}/api/method/kokumi_apis.api.manufacturing.work_order.get_work_order_items?name={{name}}",
                   "host": [
                     "{{baseurl}}"
                   ],
@@ -30012,8 +30012,8 @@
                   ],
                   "query": [
                     {
-                      "key": "work_order_name",
-                      "value": "{{work_order_name}}"
+                      "key": "name",
+                      "value": "{{name}}"
                     }
                   ]
                 }
@@ -30025,7 +30025,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{baseurl}}/api/method/kokumi_apis.api.manufacturing.work_order.get_work_order_operations?work_order_name={{work_order_name}}",
+                  "raw": "{{baseurl}}/api/method/kokumi_apis.api.manufacturing.work_order.get_work_order_operations?name={{name}}",
                   "host": [
                     "{{baseurl}}"
                   ],
@@ -30036,8 +30036,8 @@
                   ],
                   "query": [
                     {
-                      "key": "work_order_name",
-                      "value": "{{work_order_name}}"
+                      "key": "name",
+                      "value": "{{name}}"
                     }
                   ]
                 }
@@ -39132,7 +39132,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{baseurl}}/api/method/kokumi_apis.api.stock.item.get_item?item_code={{item_code}}",
+                  "raw": "{{baseurl}}/api/method/kokumi_apis.api.stock.item.get_item?name={{name}}",
                   "host": [
                     "{{baseurl}}"
                   ],
@@ -39143,8 +39143,8 @@
                   ],
                   "query": [
                     {
-                      "key": "item_code",
-                      "value": "{{item_code}}"
+                      "key": "name",
+                      "value": "{{name}}"
                     }
                   ]
                 }
@@ -39201,7 +39201,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"item_code\": \"{{item_code}}\"\n}"
+                  "raw": "{\n  \"name\": \"{{name}}\"\n}"
                 }
               }
             },
@@ -39228,7 +39228,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"item_code\": \"{{item_code}}\"\n}"
+                  "raw": "{\n  \"name\": \"{{name}}\"\n}"
                 }
               }
             }
