@@ -17,6 +17,7 @@ Integrate a custom Vue.js frontend (Production Planning UI from `kokumi-website`
 **Problem:** Initially tried to embed Vue app inside Frappe Desk Page (at `/app/production-planning`). Vue Router's `createWebHistory` conflicted with Frappe's routing, causing redirect loops.
 
 **Attempted Solutions:**
+
 - Changed from `createWebHistory` to `createWebHashHistory` → Partially worked but not ideal
 - Removed Vue Router entirely → App didn't render due to component dependencies
 
@@ -41,6 +42,7 @@ Integrate a custom Vue.js frontend (Production Planning UI from `kokumi-website`
 **Cause:** Vite wasn't setting the correct base path for assets.
 
 **Resolution:** Pass `--base=/assets/kokumi_apis/frontend/` in the build command (package.json):
+
 ```json
 "build": "vite build --base=/assets/kokumi_apis/frontend/ && yarn copy-html-entry"
 ```
@@ -75,9 +77,28 @@ Integrate a custom Vue.js frontend (Production Planning UI from `kokumi-website`
 
 ---
 
+### Issue 7: SPA Routing - 404 on Page Refresh
+
+**Problem:** Navigating to `/planning/test` via Vue Router works, but refreshing the page shows "404 Not Found".
+
+**Cause:** When refreshing, the browser makes a server request for `/planning/test`, but Frappe only knows about `/planning` (the www route). It doesn't know that `/planning/test` should also serve the same SPA.
+
+**Resolution:** Added `website_route_rules` to `hooks.py`:
+
+```python
+website_route_rules = [
+    {"from_route": "/planning/<path:app_path>", "to_route": "planning"},
+]
+```
+
+This tells Frappe to serve `planning.html` for all routes under `/planning/*`, allowing Vue Router to handle client-side routing even after page refreshes.
+
+---
+
 ## Final Working Architecture (HRMS Pattern)
 
 ### Directory Structure
+
 ```
 apps/kokumi_apis/
 ├── frontend/                          # Vue.js source
@@ -111,12 +132,14 @@ apps/kokumi_apis/
 ### Key Configuration Files
 
 **package.json (build script):**
+
 ```json
 "build": "vite build --base=/assets/kokumi_apis/frontend/ && yarn copy-html-entry",
 "copy-html-entry": "cp ../kokumi_apis/public/frontend/index.html ../kokumi_apis/www/planning.html"
 ```
 
 **vite.config.js:**
+
 ```javascript
 build: {
     outDir: "../kokumi_apis/public/frontend",
@@ -126,14 +149,16 @@ build: {
 ```
 
 **router/index.js:**
+
 ```javascript
 const router = createRouter({
-    history: createWebHistory("/planning"),  // Must match www route name
-    routes,
-})
+  history: createWebHistory("/planning"), // Must match www route name
+  routes,
+});
 ```
 
 **www/planning.py:**
+
 ```python
 import frappe
 

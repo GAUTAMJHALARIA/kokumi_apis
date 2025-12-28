@@ -70,6 +70,13 @@ app_license = "mit"
 # automatically create page for each record of this doctype
 # website_generators = ["Web Page"]
 
+# Website Route Rules
+# -------------------
+# Route all /planning/* paths to the planning.html SPA
+website_route_rules = [
+	{"from_route": "/planning/<path:app_path>", "to_route": "planning"},
+]
+
 # Jinja
 # ----------
 
