@@ -11,6 +11,14 @@ const routes = [
         name: "Test",
         component: () => import("@/views/Test.vue"),
     },
+    {
+        path: "/advance-planning",
+        name: "AdvancePlanning",
+        component: () => import("@/views/AdvancePlanning/AdvancePlanning.vue"),
+        meta: {
+            title: "Advance Planning",
+        },
+    },
 ]
 
 const router = createRouter({
@@ -18,4 +26,11 @@ const router = createRouter({
     routes,
 })
 
+// Update document title based on route meta
+router.beforeEach((to, from, next) => {
+    document.title = to.meta.title ? `Kokumi - ${to.meta.title}` : "Kokumi Planning"
+    next()
+})
+
 export default router
+

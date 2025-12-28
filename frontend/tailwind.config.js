@@ -1,4 +1,5 @@
 import frappeUIPreset from "frappe-ui/src/tailwind/preset"
+
 export default {
     presets: [frappeUIPreset],
     content: [
@@ -8,7 +9,14 @@ export default {
         "../node_modules/frappe-ui/src/components/**/*.{vue,js,ts,jsx,tsx}",
     ],
     theme: {
-        extend: {},
+        extend: {
+            fontFamily: {
+                outfit: ['Outfit', 'sans-serif'],
+            },
+        },
     },
-    plugins: [],
+    plugins: [require("daisyui")],
+    daisyui: {
+        themes: ["light", "dark", "acid"],
+    },
 }
