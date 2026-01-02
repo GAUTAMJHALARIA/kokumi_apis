@@ -78,18 +78,29 @@ def get_boms(start=0, page_length=20):
         "page_length": page_length
     }
 
-@frappe.whitelist()
-def get_bom_creators(start=0, page_length=20):
+@frappe.whitelist(allow_guest=True)
+def get_bom_creators(start=0, page_length=20, filters=None):
     start = int(start)
     page_length = int(page_length)
-    items = frappe.get_all(
-        "BOM Creator",
-        fields=["name"],
-        start=start,
-        page_length=page_length,
-        order_by="name asc"
-    )
-    total_count = frappe.db.count("BOM Creator")
+    if filters:
+        items = frappe.get_all(
+            "BOM Creator",
+            fields="*",
+            filters=filters,
+            start=start,
+            page_length=page_length,
+            order_by="name asc"
+        )
+        total_count = frappe.db.count("BOM Creator", filters=filters)
+    else:
+        items = frappe.get_all(
+            "BOM Creator",
+            fields="*",
+            start=start,
+            page_length=page_length,
+            order_by="name asc"
+        )
+        total_count = frappe.db.count("BOM Creator")
     return {
         "data": items,
         "total": total_count,
