@@ -1,9 +1,17 @@
 import frappe
+from frappe import _
 
 no_cache = 1
 
 
 def get_context(context):
+    # Check if user is logged in
+    if frappe.session.user == "Guest":
+        # Redirect to Frappe's login page with return URL
+        frappe.local.flags.redirect_location = "/login?redirect-to=/planning/advance-planning"
+        raise frappe.Redirect
+    
+    # User is logged in, proceed normally
     csrf_token = frappe.sessions.get_csrf_token()
     frappe.db.commit()  # nosemgrep
     context = frappe._dict()

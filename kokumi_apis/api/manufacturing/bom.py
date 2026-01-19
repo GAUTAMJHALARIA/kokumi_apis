@@ -78,6 +78,28 @@ def get_boms(start=0, page_length=20):
         "page_length": page_length
     }
 
+@frappe.whitelist()
+def get_bom(name):
+    try:
+        if frappe.db.exists("BOM", name):
+            doc = frappe.get_doc("BOM", name)
+            return {
+                "status": "success",
+                "data": doc.as_dict()
+            }
+        else:
+            return {
+                "status": "error",
+                "message": f"BOM {name} not found"
+            }, 404
+    except Exception as e:
+        frappe.log_error(frappe.get_traceback(), "BOM Fetch Error")
+        return {
+            "status": "error",
+            "message": str(e)
+        }, 500
+
+
 @frappe.whitelist(allow_guest=True)
 def get_bom_creators(start=0, page_length=20, filters=None):
     start = int(start)

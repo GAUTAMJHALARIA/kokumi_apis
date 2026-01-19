@@ -7,7 +7,7 @@ def account_dropdown(start=0, page_length=20):
     page_length = int(page_length)
     items = frappe.get_all(
         "Account",
-        fields=["name", "account_name", "company", "is_group"],
+        fields=["name", "account_name", "company", "is_group", "account_type"],
         start=start,
         page_length=page_length,
         order_by="creation desc",
