@@ -7,7 +7,7 @@ def company_dropdown(start=0, page_length=20):
     page_length = int(page_length)
     items = frappe.get_all(
         "Company",
-        fields=["name", "parent_company", "country"],
+        fields=["name", "parent_company", "country", "is_group"],
         start=start,
         page_length=page_length,
         order_by="creation desc",

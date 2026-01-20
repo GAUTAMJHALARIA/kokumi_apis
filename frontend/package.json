@@ -1,0 +1,32 @@
+{
+    "name": "kokumi-planning-ui",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build --base=/assets/kokumi_apis/frontend/ && yarn copy-html-entry",
+        "copy-html-entry": "cp ../kokumi_apis/public/frontend/index.html ../kokumi_apis/www/planning.html"
+    },
+    "dependencies": {
+        "@vitejs/plugin-vue": "^4.4.0",
+        "autoprefixer": "^10.4.19",
+        "daisyui": "^4.12.0",
+        "dayjs": "^1.11.11",
+        "feather-icons": "^4.29.1",
+        "flatpickr": "^4.6.13",
+        "frappe-ui": "0.1.105",
+        "postcss": "^8.4.5",
+        "swrv": "^1.1.0",
+        "tailwindcss": "^3.4.3",
+        "vite": "^5.4.10",
+        "vue": "^3.5.12",
+        "vue-flatpickr-component": "^11.0.5",
+        "vue-router": "^4.3.2"
+    },
+    "devDependencies": {
+        "eslint": "^8.39.0",
+        "eslint-plugin-vue": "^9.11.0",
+        "prettier": "^2.8.8"
+    }
+}

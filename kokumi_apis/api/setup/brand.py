@@ -34,7 +34,7 @@ def get_brands(start=0, page_length=20):
     
     brands = frappe.get_all(
         "Brand",
-        fields=["name", "description", "website", "image"],
+        fields=["name", "description", "image"],
         start=start,
         page_length=page_length,
         order_by="name asc"
@@ -50,10 +50,10 @@ def get_brands(start=0, page_length=20):
     }
 
 @frappe.whitelist()
-def create_brand(brand_name, **kwargs):
+def create_brand(brand, **kwargs):
     doc = frappe.get_doc({
         "doctype": "Brand",
-        "brand_name": brand_name,
+        "brand": brand,
         **kwargs
     })
     doc.insert()

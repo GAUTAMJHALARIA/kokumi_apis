@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover maximum-scale=1.0, user-scalable=no" />
+    <title>Kokumi Planning</title>
+    <meta name="theme-color" content="#fff" />
+    <link rel="icon" type="image/png" sizes="196x196" href="/assets/kokumi_apis/frontend/favicon.png" />
+</head>
+
+<body class="antialiased">
+    <div id="app"></div>
+    <div id="modals"></div>
+    <div id="popovers"></div>
+
+    <script>
+        window.csrf_token = "{{ csrf_token }}"
+        window.site_name = '{{ site_name }}'
+        if (!window.frappe) window.frappe = {}
+        frappe.boot = {{ boot }}
+    </script>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
